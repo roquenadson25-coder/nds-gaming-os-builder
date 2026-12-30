@@ -36,8 +36,15 @@ Laboratório: mesma família de build, 2 vCPUs, aproximadamente 6 GiB de RAM, tr
 
 - **FIX06:** integridade DISM e SFC verificada, 27/27 aplicativos-alvo ausentes offline; 24/27 permaneceram ausentes após uma janela limitada de rede e reinicialização.
 - **FIX07:** primeira entrada automática no desktop em teste isolado; importação de 157 associações, preservando 153 e configurando quatro para o Brave. Os demais critérios de instalação, privacidade e desempenho continuam em validação.
-
 - **Edge:** mantido por decisão do projeto; a execução em segundo plano foi observada inativa no teste offline. Isso não equivale à remoção do navegador nem comprova comportamento permanente com rede ativa.
+
+**FIX07 — atualização de laboratório em 30/12/2026:**
+
+- Inventário offline: 29/29 aplicativos-alvo ausentes. Após janela de rede NAT de 859 segundos (14min19s), incluindo reinicialização, 27/29 permaneceram ausentes. DevHome e CrossDevice retornaram registrados e provisionados; GameAssist não retornou nesta janela. Isso não comprova remoção permanente.
+- Integridade: DISM ScanHealth e SFC concluídos com código de saída 0. A inicialização real do WinRE e o retorno ao Windows foram aprovados na VM.
+- As quatro associações do Brave persistiram após reiniciar. Nenhum novo processo msedge.exe foi observado nos intervalos monitorados, com lacuna durante a reinicialização; o Edge e o WebView2 foram preservados. Não se comprova ausência permanente de processos.
+- Cursor personalizado e comportamento de atualização de drivers seguem pendentes: a atualização automática de driver reapareceu no teste.
+- **Decisão de liberação: NO_GO**. A FIX07 permanece em laboratório, sem indicação de instalação física ou download público.
 
 Os resultados não significam que a imagem esteja pronta para uso físico. Alguns aplicativos ainda podem retornar após conectar à internet. A recuperação e os drivers do hardware real também exigem testes.
 
@@ -46,10 +53,12 @@ Os resultados não significam que a imagem esteja pronta para uso físico. Algun
 - [x] Primeiro comparativo histórico de RAM e CPU em VM (FIX02).
 - [x] Verificações DISM e SFC no laboratório FIX06.
 - [x] Primeira entrada automática no desktop na FIX07 e validação das associações.
-- [ ] Investigar os três aplicativos-alvo da FIX06 que não permaneceram ausentes após a conexão à rede e a reinicialização.
+- [x] FIX07: DISM ScanHealth, SFC e inicialização/retorno do WinRE verificados em VM.
+- [x] FIX07: quatro associações do Brave persistiram após reinicialização; inventário offline e teste limitado com rede concluídos.
+- [ ] Corrigir o retorno de DevHome e CrossDevice na FIX07 e repetir os testes com rede por período mais amplo; GameAssist não retornou na janela avaliada.
 - [ ] Validar a persistência do cursor personalizado em novas instalações.
-- [ ] Validar comportamento online dos processos em segundo plano, mantendo o Edge.
-- [ ] Validar drivers de áudio, Wi-Fi e gráficos integrados em hardware físico, manutenção e recuperação.
+- [ ] Ampliar a validação online dos processos em segundo plano, mantendo Edge e WebView2; cobrir a lacuna durante reinicialização.
+- [ ] Corrigir o reaparecimento de atualização automática de driver; validar drivers de áudio, Wi-Fi e gráficos integrados em hardware físico, manutenção e recuperação.
 - [ ] Comparar FPS e tempos de quadro em hardware físico no mesmo notebook.
 - [ ] Revisar o construtor e preparar uma versão estável para publicação, sem redistribuir o Windows.
 
