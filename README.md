@@ -1,8 +1,14 @@
 # NDS Gaming OS
 
-**Windows otimizado tem que provar, não prometer.**
+![NDS Gaming OS — desempenho que se prova, prévia em desenvolvimento](assets/nds-banner.svg)
+
+**Otimização que se mede, não que se promete.**
+
+**BETA · SEM RELEASE · SEM DOWNLOAD PÚBLICO**
 
 > Projeto em desenvolvimento · Prévia de laboratório · Sem download público nesta etapa
+
+[Hardware](#hardware-de-desenvolvimento) · [Resultados](#primeiros-resultados) · [Progresso](#progresso-do-projeto) · [Metodologia](docs/benchmark-methodology.md) · [English](#english-overview)
 
 A NDS Gaming OS é uma iniciativa independente para construir instalações personalizadas a partir de mídia oficial do Microsoft Windows 11. Nosso objetivo é reduzir o consumo desnecessário de recursos, preservar a compatibilidade e medir o impacto dos ajustes em jogos, com resultados reproduzíveis.
 
@@ -14,20 +20,38 @@ A NDS está sendo desenvolvida em um notebook de potência modesta, equipado com
 
 ### FIX02 — comparação preliminar em máquina virtual
 
+![Gráfico FIX02: economia mediana de 317 MiB de RAM em VM, 12,17%; CPU sem ganho comprovado e FPS físico pendente](assets/fix02-preliminary-results.svg)
+
 | Métrica | Windows original | NDS FIX02 | Resultado |
 | --- | ---: | ---: | --- |
 | RAM mediana em repouso | 2.604 MiB | 2.287 MiB | **−317 MiB (−12,17%)** |
 | CPU média em repouso | 1,33% | 1,38% | Sem redução comprovada |
 | FPS em hardware físico | — | — | Teste pendente |
 
-Laboratório: mesma família de build, 2 vCPUs, aproximadamente 6 GiB de RAM, três rodadas de 120 segundos por sistema, sem internet durante a medição. Os resultados são preliminares e não representam ganho de FPS, nem desempenho de uma versão posterior. Atividades em segundo plano podem afetar diferenças pequenas de CPU.
+Laboratório: mesma família de build, 2 vCPUs, aproximadamente 6 GiB de RAM, três rodadas de 120 segundos por sistema, sem internet durante a medição. Os resultados são preliminares e não representam ganho de FPS, nem desempenho de uma versão posterior. Atividades em segundo plano podem afetar diferenças pequenas de CPU. O CSV publicado contém somente os agregados, não as medições brutas; não estabelecemos significância estatística.
+
+**Confira o cálculo:** [dados agregados (CSV)](benchmarks/fix02-aggregate.csv) · [script de comparação somente leitura (Python)](scripts/compare_benchmarks.py) · [metodologia completa](docs/benchmark-methodology.md).
 
 ### Evolução do laboratório
 
 - **FIX06:** integridade DISM e SFC verificada, 27/27 aplicativos-alvo ausentes offline; 24/27 permaneceram ausentes após uma janela limitada de rede e reinicialização.
 - **FIX07:** primeira entrada automática no desktop em teste isolado; importação de 157 associações, preservando 153 e configurando quatro para o Brave. Os demais critérios de instalação, privacidade e desempenho continuam em validação.
 
+- **Edge:** mantido por decisão do projeto; a execução em segundo plano foi observada inativa no teste offline. Isso não equivale à remoção do navegador nem comprova comportamento permanente com rede ativa.
+
 Os resultados não significam que a imagem esteja pronta para uso físico. Alguns aplicativos ainda podem retornar após conectar à internet. A recuperação e os drivers do hardware real também exigem testes.
+
+## Progresso do projeto
+
+- [x] Primeiro comparativo histórico de RAM e CPU em VM (FIX02).
+- [x] Verificações DISM e SFC no laboratório FIX06.
+- [x] Primeira entrada automática no desktop na FIX07 e validação das associações.
+- [ ] Investigar os três aplicativos-alvo da FIX06 que não permaneceram ausentes após a conexão à rede e a reinicialização.
+- [ ] Validar a persistência do cursor personalizado em novas instalações.
+- [ ] Validar comportamento online dos processos em segundo plano, mantendo o Edge.
+- [ ] Validar drivers de áudio, Wi-Fi e gráficos integrados em hardware físico, manutenção e recuperação.
+- [ ] Comparar FPS e tempos de quadro em hardware físico no mesmo notebook.
+- [ ] Revisar o construtor e preparar uma versão estável para publicação, sem redistribuir o Windows.
 
 ## Próximos passos
 
@@ -40,7 +64,7 @@ Os resultados não significam que a imagem esteja pronta para uso físico. Algun
 
 ## Distribuição e licenças
 
-Esta página é somente uma apresentação do projeto; não contém uma distribuição do Windows, mídia modificada, chaves de ativação, instaladores proprietários nem código de terceiros. A futura ferramenta deve ser usada com mídia [oficial do Windows 11](https://www.microsoft.com/pt-br/software-download/windows11) e licença válida. A publicação de código será precedida por revisão de direitos, licenças e dados privados.
+Este repositório apresenta o projeto, sua metodologia, dados agregados e um pequeno script de cálculo somente leitura. Não contém uma distribuição do Windows, mídia modificada, chaves de ativação, instaladores proprietários nem código de terceiros. A futura ferramenta deve ser usada com mídia [oficial do Windows 11](https://www.microsoft.com/pt-br/software-download/windows11) e licença válida. A publicação do construtor será precedida por revisão de direitos, licenças e dados privados.
 
 Projeto independente, não afiliado, patrocinado ou aprovado pela Microsoft. Microsoft e Windows são marcas do grupo Microsoft.
 
@@ -53,5 +77,7 @@ Projeto independente, não afiliado, patrocinado ou aprovado pela Microsoft. Mic
 NDS Gaming OS is an independent Windows 11 customization-builder project currently under laboratory development. A preliminary FIX02 virtual-machine comparison showed 317 MiB (12.17%) lower median idle memory; average idle CPU did not improve. Physical gaming FPS has not yet been established. The project will publish reproducible methodology, original builder code, known limitations, and verified results when ready. No modified Windows image is distributed.
 
 Development is taking place on a modest Intel Core i3-1115G4 laptop with integrated Intel UHD graphics and 20 GB of RAM. Physical FPS measurements on that same laptop are planned, not yet established.
+
+The project keeps Microsoft Edge installed, while aiming to prevent unnecessary background execution. The offline observation of inactive background processes does not yet establish online persistence. See the [benchmark methodology](docs/benchmark-methodology.md), [aggregate data](benchmarks/fix02-aggregate.csv) and [read-only calculation script](scripts/compare_benchmarks.py).
 
 Development preview — not a production release.
