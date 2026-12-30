@@ -45,6 +45,7 @@ Laboratório: mesma família de build, 2 vCPUs, aproximadamente 6 GiB de RAM, tr
 - As quatro associações do Brave persistiram após reiniciar. Nenhum novo processo msedge.exe foi observado nos intervalos monitorados, com lacuna durante a reinicialização; o Edge e o WebView2 foram preservados. Não se comprova ausência permanente de processos.
 - Cursor personalizado e comportamento de atualização de drivers seguem pendentes: a atualização automática de driver reapareceu no teste.
 - **Teste controlado A/B de drivers (FIX07, somente VM):** antes da conexão à rede, o teste B recebeu a política de busca automática de drivers `SearchOrderConfig=0`. Ambos seguiram janela NAT de 859 segundos (14min19s), com reinicialização após 7min51s. No teste A, foram registrados 18 drivers, incluindo Voice Clarity instalado automaticamente; no B, 17 drivers e `VoiceClarityBound=0` ao final offline. Ambos mantiveram 27/29 aplicativos-alvo ausentes; DevHome e CrossDevice retornaram e GameAssist não retornou na janela observada. Resultado limitado a este ensaio, sem comprovação de bloqueio permanente ou de funcionamento dos drivers no hardware físico.
+- **Piloto de experiência visual (FIX07, ramo isolado em VM, ainda não integrado à ISO):** em um novo perfil local padrão, a primeira entrada e uma reinicialização normal mantiveram o papel de parede FenixWide, tema vermelho, cursor ciano nativo e as quatro associações BraveHTML (http, https, .htm, .html). O menu Iniciar manteve Explorador de Arquivos e Configurações; a barra exibiu Iniciar e Explorador, sem Edge fixado nesse perfil. O atalho comum do Edge foi removido com backup, sem alteração nos outros 28 atalhos nem nos 1.404 arquivos do Edge (resumos de integridade idênticos). O binário do Edge foi preservado, com zero processos na leitura offline. A recomendação Introdução ainda estava visível. O piloto não demonstra permanência em outras superfícies ou após atualização online; integração e teste de instalação limpa da ISO seguem pendentes.
 - **Decisão de liberação: NO_GO**. A FIX07 permanece em laboratório, sem indicação de instalação física ou download público.
 
 Os resultados não significam que a imagem esteja pronta para uso físico. Alguns aplicativos ainda podem retornar após conectar à internet. A recuperação e os drivers do hardware real também exigem testes.
@@ -57,7 +58,8 @@ Os resultados não significam que a imagem esteja pronta para uso físico. Algun
 - [x] FIX07: DISM ScanHealth, SFC e inicialização/retorno do WinRE verificados em VM.
 - [x] FIX07: quatro associações do Brave persistiram após reinicialização; inventário offline e teste limitado com rede concluídos.
 - [ ] Corrigir o retorno de DevHome e CrossDevice na FIX07 e repetir os testes com rede por período mais amplo; GameAssist não retornou na janela avaliada.
-- [ ] Validar a persistência do cursor personalizado em novas instalações.
+- [ ] Integrar a correção visual à ISO e validar tema, cursor, menu e barra em uma nova instalação limpa.
+- [x] Piloto isolado em VM: FenixWide, tema vermelho, cursor ciano e associações do Brave persistiram na primeira entrada e após um reinício; Edge preservado e não fixado no perfil testado.
 - [ ] Ampliar a validação online dos processos em segundo plano, mantendo Edge e WebView2; cobrir a lacuna durante reinicialização.
 - [ ] Corrigir o reaparecimento de atualização automática de driver; validar drivers de áudio, Wi-Fi e gráficos integrados em hardware físico, manutenção e recuperação.
 - [ ] Comparar FPS e tempos de quadro em hardware físico no mesmo notebook.
