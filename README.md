@@ -6,6 +6,10 @@
 
 A NDS Gaming OS é uma iniciativa independente para construir instalações personalizadas a partir de mídia oficial do Microsoft Windows 11. Nosso objetivo é reduzir o consumo desnecessário de recursos, preservar a compatibilidade e medir o impacto dos ajustes em jogos, com resultados reproduzíveis.
 
+### Hardware de desenvolvimento
+
+A NDS está sendo desenvolvida em um notebook de potência modesta, equipado com **Intel Core i3-1115G4, gráficos integrados Intel UHD e 20 GB de RAM**. O objetivo é liberar recursos sem comprometer a estabilidade. Os números de RAM abaixo foram obtidos em laboratório virtual; o comparativo físico de FPS no mesmo notebook, entre o Windows original e a NDS, ainda está em preparação.
+
 ## Primeiros resultados
 
 ### FIX02 — comparação preliminar em máquina virtual
@@ -47,5 +51,7 @@ Projeto independente, não afiliado, patrocinado ou aprovado pela Microsoft. Mic
 **Windows optimization should be measured, not promised.**
 
 NDS Gaming OS is an independent Windows 11 customization-builder project currently under laboratory development. A preliminary FIX02 virtual-machine comparison showed 317 MiB (12.17%) lower median idle memory; average idle CPU did not improve. Physical gaming FPS has not yet been established. The project will publish reproducible methodology, original builder code, known limitations, and verified results when ready. No modified Windows image is distributed.
+
+Development is taking place on a modest Intel Core i3-1115G4 laptop with integrated Intel UHD graphics and 20 GB of RAM. Physical FPS measurements on that same laptop are planned, not yet established.
 
 Development preview — not a production release.
