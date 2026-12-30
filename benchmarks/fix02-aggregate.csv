@@ -1,0 +1,3 @@
+scenario,system,ram_mib_median,cpu_pct_mean,runs,seconds_per_run,network
+FIX02 historical VM,Windows original,2603.879,1.32778,3,120,offline
+FIX02 historical VM,NDS FIX02,2286.879,1.38056,3,120,offline
