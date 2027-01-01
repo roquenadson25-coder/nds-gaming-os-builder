@@ -16,6 +16,28 @@ A NDS Gaming OS é uma iniciativa independente para construir instalações pers
 
 A NDS está sendo desenvolvida em um notebook de potência modesta, equipado com **Intel Core i3-1115G4, gráficos integrados Intel UHD e 20 GB de RAM**. O objetivo é liberar recursos sem comprometer a estabilidade. Os números de RAM abaixo foram obtidos em laboratório virtual; o comparativo físico de FPS no mesmo notebook, entre o Windows original e a NDS, ainda está em preparação.
 
+## FÊNIX FIX09 — reconstrução limpa (01/01/2027)
+
+> **Marco: base oficial validada e laboratório reconstruído.** O FIX09 é uma nova etapa de desenvolvimento, não uma versão lançada.
+
+| Verificação | Resultado |
+| --- | --- |
+| Mídia Microsoft Windows 11 26H2, build 26300.9457, x64, pt-BR | SHA-256 correspondente ao publicado pela Microsoft |
+| Inventário DISM | 6 edições identificadas; Professional no índice 4 |
+| Ambiente de teste | VirtualBox 7.2.24 e Windows ADK 10.1.26100.9457 |
+| Boot de controle | Tela inicial do instalador oficial alcançada em português, UEFI, Secure Boot e TPM 2.0 |
+| Testes automatizados de código | **125/125 aprovados** (manifesto, digest, caminhos e cenários negativos; não são testes de instalação) |
+| Revisão técnica | Seis revisões independentes de compatibilidade, segurança, código, ferramentas e metodologia |
+| FPS físico / desempenho do FIX09 | **Ainda não medido** |
+
+A reconstrução utiliza mídia [oficial da Microsoft](https://www.microsoft.com/pt-br/software-download/windows11), preservada sem alterações. A comparação A/B será feita em VMs equivalentes de 2 vCPUs e 6 GiB, uma por vez. Instalação, integridade, recuperação, segurança, atualizações e compatibilidade serão verificadas antes de qualquer alegação de ganho.
+
+**Próximo marco:** inventário offline, candidata com mudanças incrementais e repetição dos testes de instalação e persistência. FIX08 permanece como referência histórica; seus resultados não validam o FIX09.
+
+**Estado de publicação: NO_GO para instalação física ou distribuição da ISO.** Somente evidências verificáveis do progresso.
+
+English: Official Windows 11 26H2 media, Professional x64 pt-BR metadata and isolated UEFI/Secure Boot/TPM 2.0 boot validated; 125 code tests passed. Candidate installation and performance measurements are pending.
+
 ## Primeiros resultados
 
 ### FIX02 — comparação preliminar em máquina virtual
